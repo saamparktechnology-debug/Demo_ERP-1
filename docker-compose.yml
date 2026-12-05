@@ -4,9 +4,9 @@ services:
     environment:
       POSTGRES_USER: erp
       POSTGRES_PASSWORD: erp
-      POSTGRES_DB: erp_dev
+      POSTGRES_DB: erp_demo
     ports:
-      - '${POSTGRES_PORT:-5432}:5432'
+      - '127.0.0.1:5433:5432'
     volumes:
       - erp_pgdata:/var/lib/postgresql/data
       - ./deploy/postgres/create-test-database.sql:/docker-entrypoint-initdb.d/10-create-test-database.sql:ro
