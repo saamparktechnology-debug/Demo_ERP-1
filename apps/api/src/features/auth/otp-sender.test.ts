@@ -63,7 +63,7 @@ describe('StartMessagingOtpSender', () => {
 
   it('posts the code, the number and the template variables to /otp/send with the API key', async () => {
     const { url, seen } = await provider(201, { success: true, statusCode: 201, data: {} });
-    await new StartMessagingOtpSender(url, 'sm_live_key', 'TPL-1', 'Moyna Enterprise').send({
+    await new StartMessagingOtpSender(url, 'sm_live_key', 'TPL-1', 'Demo Enterprise').send({
       phone: '+919876543210',
       code: '482913',
     });
@@ -76,7 +76,7 @@ describe('StartMessagingOtpSender', () => {
     expect(seen[0]?.body).toEqual({
       phoneNumber: '+919876543210',
       templateId: 'TPL-1',
-      variables: { otp: '482913', appName: 'Moyna Enterprise' },
+      variables: { otp: '482913', appName: 'Demo Enterprise' },
     });
   });
 

@@ -60,9 +60,9 @@ describe('isEmailAddress and renderMessage', () => {
       renderMessage('Dear {{name}}, you owe Rs. {{due}} to {{ shop }}.{{nothing}}', {
         name: 'Ravi',
         due: '1,500.00',
-        shop: 'Moyna Enterprise',
+        shop: 'Demo Enterprise',
       }),
-    ).toBe('Dear Ravi, you owe Rs. 1,500.00 to Moyna Enterprise.');
+    ).toBe('Dear Ravi, you owe Rs. 1,500.00 to Demo Enterprise.');
   });
 });
 

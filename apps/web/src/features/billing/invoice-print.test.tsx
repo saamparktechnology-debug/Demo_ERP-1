@@ -8,9 +8,9 @@ import { renderApp } from '@/test/render-app';
 import { ISSUED, MANAGER, billingHandlers } from './test-data';
 
 const company: DocumentCompany = {
-  name: 'Moyna Enterprise',
+  name: 'Demo Enterprise',
   proprietor: 'Balaram Das Gajendra Mahapatra',
-  address: 'Garsafat (Brishpatibarer Bazar), Moyna, Purba Medinipur, Pin-721629, WB-19',
+  address: 'Garsafat (Brishpatibarer Bazar), Demo, Purba Medinipur, Pin-721629, WB-19',
   phone: '9564245909',
   gstin: '19ANLPD2676F2ZU',
   tagline: null,
@@ -31,7 +31,7 @@ describe('the printed invoice', () => {
       branchGstin: '19ANLPD2676F2ZU',
       company,
     });
-    expect(await within(dialog).findByText('Moyna Enterprise')).toBeInTheDocument();
+    expect(await within(dialog).findByText('Demo Enterprise')).toBeInTheDocument();
     expect(within(dialog).getByText('Prop-Balaram Das Gajendra Mahapatra')).toBeInTheDocument();
     expect(within(dialog).getByText('GST IN: 19ANLPD2676F2ZU')).toBeInTheDocument();
     expect(within(dialog).getByText(/Garsafat/)).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe('the printed invoice', () => {
 
   it('is only on the printed page: the heading and the foot are hidden on screen', async () => {
     const dialog = await open({ company, totalInWords: 'ONE LAKH FIFTY EIGHT THOUSAND ONLY' });
-    const name = await within(dialog).findByText('Moyna Enterprise');
+    const name = await within(dialog).findByText('Demo Enterprise');
     expect(name.parentElement).toHaveClass('hidden', 'print:block');
     const words = within(dialog).getByText(/Total Value \(in Word\)/);
     expect(words.parentElement).toHaveClass('hidden', 'print:block');
@@ -54,7 +54,7 @@ describe('the printed invoice', () => {
     ).toBeInTheDocument();
     expect(within(dialog).getByText('1. Goods once sold will not take back.')).toBeInTheDocument();
     expect(within(dialog).getByText('Customer Signature')).toBeInTheDocument();
-    expect(within(dialog).getByText('For MOYNA ENTERPRISE')).toBeInTheDocument();
+    expect(within(dialog).getByText('For Demo ENTERPRISE')).toBeInTheDocument();
   });
 
   it('calls an invoice without GST just an invoice, with no GSTIN', async () => {
@@ -63,7 +63,7 @@ describe('the printed invoice', () => {
       branchGstin: null,
       company: { ...company, gstin: null },
     });
-    await within(dialog).findByText('Moyna Enterprise');
+    await within(dialog).findByText('Demo Enterprise');
     expect(within(dialog).queryByText(/GST IN:/)).not.toBeInTheDocument();
     expect(within(dialog).queryByText('GST INVOICE')).not.toBeInTheDocument();
   });

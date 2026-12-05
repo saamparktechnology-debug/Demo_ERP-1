@@ -104,7 +104,7 @@ describe('loadEnv', () => {
       const env = loadEnv(validSource);
       expect(env.STARTMESSAGING_API_KEY).toBeUndefined();
       expect(env.STARTMESSAGING_API_URL).toBe('https://api.startmessaging.com');
-      expect(env.STARTMESSAGING_APP_NAME).toBe('Moyna Enterprise');
+      expect(env.STARTMESSAGING_APP_NAME).toBe('Demo Enterprise');
       expect(env.OTP_COUNTRY_CODE).toBe('91');
     });
 

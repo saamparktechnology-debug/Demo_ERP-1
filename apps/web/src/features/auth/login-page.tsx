@@ -322,23 +322,6 @@ export function LoginPage() {
     <main className="grid min-h-screen bg-(--login-panel) lg:grid-cols-[62.5fr_37.5fr]">
       {/* Hero: shown from the large breakpoint up */}
       <aside className="relative hidden overflow-hidden bg-(--login-hero-bg) lg:block">
-        <img
-          src={heroImage}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 size-full object-cover object-center"
-        />
-        <div className="absolute left-[8.6%] top-[7.6%] flex items-center gap-5">
-          <BrandMark className="size-[6.25rem] shrink-0" />
-          <div>
-            <p className="text-[2.5rem] font-bold uppercase leading-none text-(--login-hero-title)">
-              Moyna Enterprise
-            </p>
-            <p className="mt-2 text-[1.35rem] leading-none text-(--login-hero-sub)">
-              Multi-Branch Dealership ERP
-            </p>
-          </div>
-        </div>
         <p className="absolute bottom-[4.2%] left-[8.3%] text-2xl text-(--login-hero-tagline)">
           E-Rickshaw Assembly · Batteries · Spare Parts
         </p>
@@ -358,7 +341,7 @@ export function LoginPage() {
               <div className="mb-8 flex items-center gap-3 lg:hidden">
                 <BrandMark className="size-12 shrink-0" />
                 <p className="text-xl font-extrabold uppercase tracking-tight text-(--login-heading)">
-                  Moyna Enterprise
+                  Demo Enterprise
                 </p>
               </div>
 

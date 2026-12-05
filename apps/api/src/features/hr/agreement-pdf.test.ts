@@ -4,9 +4,9 @@ import type { AgreementPdfData } from './agreement-pdf.js';
 
 const base: AgreementPdfData = {
   company: {
-    name: 'Moyna Enterprise',
+    name: 'Demo Enterprise',
     proprietor: 'Balaram Das Gajendra Mahapatra',
-    address: 'Garsafat, Moyna, Purba Medinipur',
+    address: 'Garsafat, Demo, Purba Medinipur',
     phone: '9564245909',
     gstin: null,
     tagline: null,
@@ -27,7 +27,7 @@ describe('the printed agreement', () => {
     expect(text.startsWith('%PDF-')).toBe(true);
     for (const expected of [
       'EMPLOYMENT AGREEMENT',
-      'MOYNA ENTERPRISE',
+      'Demo ENTERPRISE',
       'Employment agreement',
       'Agreement no: AG-111120261123',
       'Effective from: 01/11/2026',
@@ -36,7 +36,7 @@ describe('the printed agreement', () => {
       'Signature of the Employee',
       'Signature of the Super Admin',
       'Name: Ravi Kumar \\(EMP-0001\\)',
-      'For MOYNA ENTERPRISE',
+      'For Demo ENTERPRISE',
       'Page 1 of 1',
     ])
       expect(text).toContain(expected);

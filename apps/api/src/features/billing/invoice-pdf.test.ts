@@ -79,9 +79,9 @@ describe('amount in words', () => {
 });
 
 const company: DocumentCompany = {
-  name: 'Moyna Enterprise',
+  name: 'Demo Enterprise',
   proprietor: 'Balaram Das Gajendra Mahapatra',
-  address: 'Garsafat (Brishpatibarer Bazar), Moyna, Purba Medinipur, Pin-721629, WB-19',
+  address: 'Garsafat (Brishpatibarer Bazar), Demo, Purba Medinipur, Pin-721629, WB-19',
   phone: '9564245909',
   gstin: '19ANLPD2676F2ZU',
   tagline: 'Powering Every Journey',
@@ -115,7 +115,7 @@ describe('the invoice PDF', () => {
     for (const expected of [
       'GST INVOICE',
       'Mob-9564245909',
-      'MOYNA ENTERPRISE',
+      'Demo ENTERPRISE',
       'Prop-Balaram Das Gajendra Mahapatra',
       'GST IN: 29ABCDE1234F1Z5',
       'Garsafat',
@@ -133,7 +133,7 @@ describe('the invoice PDF', () => {
       'E & O.E',
       '1. Goods once sold will not take back.',
       'Customer Signature',
-      'For MOYNA ENTERPRISE',
+      'For Demo ENTERPRISE',
     ])
       expect(body).toContain(inPdf(expected));
     expect(body).not.toContain('C.G.S.T');

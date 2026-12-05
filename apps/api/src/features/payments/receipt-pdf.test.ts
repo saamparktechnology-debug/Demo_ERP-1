@@ -4,9 +4,9 @@ import type { ReceiptPdfData } from './receipt-pdf.js';
 
 const base: ReceiptPdfData = {
   company: {
-    name: 'Moyna Enterprise',
+    name: 'Demo Enterprise',
     proprietor: 'Balaram Das Gajendra Mahapatra',
-    address: 'Garsafat, Moyna, Purba Medinipur',
+    address: 'Garsafat, Demo, Purba Medinipur',
     phone: '9564245909',
     gstin: '19ANLPD2676F2ZU',
     tagline: null,
@@ -33,7 +33,7 @@ describe('buildReceiptPdf', () => {
     expect(out).toContain('PAYMENT RECEIPT');
     expect(out).toContain('HQ/RCT/26-27/00007');
     expect(out).toContain('Received from - Ravi Kumar');
-    expect(out).toContain('MOYNA ENTERPRISE');
+    expect(out).toContain('Demo ENTERPRISE');
     expect(out).toContain('Address- Murail, Purba Medinipur');
     expect(out).toContain('25,000.00');
     expect(out).toContain('TWENTY FIVE THOUSAND ONLY');

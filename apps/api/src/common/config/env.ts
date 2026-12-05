@@ -72,7 +72,7 @@ export const EnvSchema = z
     /** The template id StartMessaging gave you. Left out of the request when not set. */
     STARTMESSAGING_TEMPLATE_ID: z.string().trim().min(1).optional(),
     /** Passed to the template as the `appName` variable. */
-    STARTMESSAGING_APP_NAME: z.string().trim().min(1).default('Moyna Enterprise'),
+    STARTMESSAGING_APP_NAME: z.string().trim().min(1).default('Demo Enterprise'),
     /** The mobile number that receives every Super Admin code: 10 digits, or with the country code, with or without +. */
     SUPER_ADMIN_OTP_PHONE: z
       .string()

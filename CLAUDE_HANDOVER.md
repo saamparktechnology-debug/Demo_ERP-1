@@ -12,19 +12,19 @@ Handover for a fresh Claude conversation. Written 2026-11-05 from one long conve
 
 ## What the project is
 
-A multi-branch ERP for an Indian business (README ends with a stray line naming it "Moyna Enterprise") selling customized TOTOs (e-rickshaws), spare parts and batteries. GST invoicing, branch-wise stock, KYC, brokers and commission, quotations, exchanges, HR, dashboards and reports. Built stage by stage under approval gates.
+A multi-branch ERP for an Indian business (README ends with a stray line naming it "Demo Enterprise") selling customized TOTOs (e-rickshaws), spare parts and batteries. GST invoicing, branch-wise stock, KYC, brokers and commission, quotations, exchanges, HR, dashboards and reports. Built stage by stage under approval gates.
 
 ## Stack and layout (pnpm monorepo, TypeScript strict, no `any` in non-test code)
 
-| Path | Stack |
-|---|---|
-| `apps/api` | NestJS 12 modular monolith, Prisma 7 plus raw SQL, Zod (via `@erp/contracts`), Pino, OpenAPI at `/docs`. 25 feature modules in `src/features`, shared code in `src/common` |
-| `apps/web` | React 19, Vite 8, React Router 8, TanStack Query and Table, React Hook Form plus Zod, Tailwind 4, Radix, Recharts. Feature folders in `src/features` mirror the API |
-| `apps/worker` | pg-boss, outbox relay, daily reminder jobs (IST), notification consumer. Default notification provider only logs |
-| `packages/contracts` | Zod schemas and types shared by API and web (the API contract). Web validates every response against them |
-| `packages/permissions` | 74 permission codes, 3 role presets (Super Admin, Admin, Staff), tier rules |
-| `prisma/` | `schema.prisma`, migrations (38 after chunk 17), seed, `seed/data.ts` |
-| `e2e/` | Playwright specs. `scripts/` (db.mjs, check-schema-drift.mjs, demo/). `docs/` module notes |
+| Path                   | Stack                                                                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/api`             | NestJS 12 modular monolith, Prisma 7 plus raw SQL, Zod (via `@erp/contracts`), Pino, OpenAPI at `/docs`. 25 feature modules in `src/features`, shared code in `src/common` |
+| `apps/web`             | React 19, Vite 8, React Router 8, TanStack Query and Table, React Hook Form plus Zod, Tailwind 4, Radix, Recharts. Feature folders in `src/features` mirror the API        |
+| `apps/worker`          | pg-boss, outbox relay, daily reminder jobs (IST), notification consumer. Default notification provider only logs                                                           |
+| `packages/contracts`   | Zod schemas and types shared by API and web (the API contract). Web validates every response against them                                                                  |
+| `packages/permissions` | 74 permission codes, 3 role presets (Super Admin, Admin, Staff), tier rules                                                                                                |
+| `prisma/`              | `schema.prisma`, migrations (38 after chunk 17), seed, `seed/data.ts`                                                                                                      |
+| `e2e/`                 | Playwright specs. `scripts/` (db.mjs, check-schema-drift.mjs, demo/). `docs/` module notes                                                                                 |
 
 Infra: Docker Compose (PostgreSQL 16 plus Adminer), CI workflow in `.github/workflows/ci.yml`.
 
@@ -54,13 +54,13 @@ Environment keys are listed in `.env.example` (NODE_ENV, API_PORT, WEB_ORIGIN, S
 
 ## Completed stages (per PROGRESS.md, author-reported)
 
-| Stage | Status |
-|---|---|
-| 1 to 3 (foundation, database, auth, branches, users and roles) | Built and re-verified in the author's sandbox |
+| Stage                                                                                                                                                                                                              | Status                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| 1 to 3 (foundation, database, auth, branches, users and roles)                                                                                                                                                     | Built and re-verified in the author's sandbox                                                                           |
 | 4 (13 core modules: items and barcodes, inventory and ledger, batteries, purchasing, transfers, customers and KYC, billing, payments and dues, leads, brokers and commission, quotations, exchanges, staff and HR) | All built. 4.7 to 4.12 approved pending the owner's local checks; exit-gate journey test exists (`journey.int.test.ts`) |
-| 5 (dashboards, notifications, search, reports, settings) | Built. Workflow configuration (5.5 state-machine config) not built |
-| 6 (UI/UX completion) | Built and verified in the sandbox, awaiting approval; two exit-gate items only partly met (see PROGRESS) |
-| 7 (end-to-end journeys), 8 (security and performance), 9 (final verification) | **Not started** |
+| 5 (dashboards, notifications, search, reports, settings)                                                                                                                                                           | Built. Workflow configuration (5.5 state-machine config) not built                                                      |
+| 6 (UI/UX completion)                                                                                                                                                                                               | Built and verified in the sandbox, awaiting approval; two exit-gate items only partly met (see PROGRESS)                |
+| 7 (end-to-end journeys), 8 (security and performance), 9 (final verification)                                                                                                                                      | **Not started**                                                                                                         |
 
 Counts reported in PROGRESS at its last update: web 775 tests, API integration about 913 and unit about 219, contracts 286 (our run of contracts in this conversation: 308), worker 24, permissions 14, 27 Playwright specs. Not every claim in PROGRESS was re-run.
 
@@ -91,7 +91,7 @@ Owner decisions: the broker's cut is **not** set when the broker is created; it 
 
 ## Work done in this conversation: Chunk 3 (owner requirements 5 and 6: sale filters and HSN)
 
-No migration. Requirement 5: the Sales (invoice) list can be filtered by **group**, **product category** and **broker** (`GET /invoices?groupId=&categoryId=&brokerId=`, validated as ids; combinable with the existing filters). Interpretation (not confirmed by the owner): a *group* is a top-level item category and matches invoices that sold anything from it or from a category under it; a *product category* is the item's own category. The page shows the selects only when the person may view items (`items.view`) or brokers (`brokers.view`), narrows the category list to the chosen group, and shows a chip for each filter.
+No migration. Requirement 5: the Sales (invoice) list can be filtered by **group**, **product category** and **broker** (`GET /invoices?groupId=&categoryId=&brokerId=`, validated as ids; combinable with the existing filters). Interpretation (not confirmed by the owner): a _group_ is a top-level item category and matches invoices that sold anything from it or from a category under it; a _product category_ is the item's own category. The page shows the selects only when the person may view items (`items.view`) or brokers (`brokers.view`), narrows the category list to the chosen group, and shows a chip for each filter.
 
 Requirement 6 ("HSN is not working") was vague, so the code was checked and these defects were fixed (the owner has not confirmed which symptom they saw): (1) only 7 four-digit HSN codes were stored and any other code was refused with "Choose an HSN code from the list", so a real 8-digit code could not be entered — now any 4 to 8 digit code is accepted and is added to the list when the item is saved (with the item's GST rate if it has one; a switched-off code is still refused); (2) editing an item to a new HSN did not bring its GST rate — now it does, only for an item with no rate that was not given one; (3) the HSN was not visible in the app — the Items list has an HSN column and the invoice detail shows the HSN of each line on a GST invoice. Not changed: GST invoices are still allowed for items without an HSN code (enforcing it would break existing flows; ask the owner).
 
@@ -182,10 +182,12 @@ Pre-existing lint errors fixed on the way: invoice-form-dialog.tsx, dashboard-pa
 Known failing web tests that also fail on the untouched project: `billing/invoice-broker.test.tsx` (3 tests, "Matching items" label) and `transfers/transfers-page.test.tsx` (2 tests). Also an existing ESLint error: unused `index` in `SerialSelect` (`billing/invoice-form-dialog.tsx`). Running `prettier --write` on a whole folder converts files to LF line endings; run it only on the files you changed, and keep CRLF.
 
 Chunk 1 decisions still open:
+
 - Purchase order lines still show unit cost to Admins, and the stock-value dashboard uses those costs, so the real price still leaks there.
 - Credit notes do not reduce profit. Old invoices show no profit (no cost was recorded).
 
 Findings from the code review (not fixed):
+
 - `.env` shipped in the zip (see above).
 - Zod request schemas are not strict (about 220 `z.object`, 11 `.strict()`): unknown fields are stripped, not rejected, although Stage 8 requires rejection.
 - No security headers (no helmet) and no general rate limiting; only login throttling. CSRF/CORS uses a single `WEB_ORIGIN`.
