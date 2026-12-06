@@ -475,7 +475,7 @@ export function LoginPage() {
 
         <p className="mt-4 flex items-center justify-center gap-2 text-md text-muted-foreground">
           <ShieldCheck aria-hidden="true" className="size-4" />
-          Developed By · Saampark Technologies Pvt. Ltd.
+          Developed By · Saampark Technology &amp; Research Pvt. Ltd.
         </p>
       </section>
     </main>
