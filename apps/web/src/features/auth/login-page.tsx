@@ -322,6 +322,12 @@ export function LoginPage() {
     <main className="grid min-h-screen bg-(--login-panel) lg:grid-cols-[62.5fr_37.5fr]">
       {/* Hero: shown from the large breakpoint up */}
       <aside className="relative hidden overflow-hidden bg-(--login-hero-bg) lg:block">
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 size-full object-cover object-center"
+        />
         <p className="absolute bottom-[4.2%] left-[8.3%] text-2xl text-(--login-hero-tagline)">
           E-Rickshaw Assembly · Batteries · Spare Parts
         </p>
@@ -467,9 +473,9 @@ export function LoginPage() {
           )}
         </div>
 
-        <p className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+        <p className="mt-4 flex items-center justify-center gap-2 text-md text-muted-foreground">
           <ShieldCheck aria-hidden="true" className="size-4" />
-          Branch-scoped access · Encrypted session
+          Developed By · Saampark Technologies Pvt. Ltd.
         </p>
       </section>
     </main>
